@@ -2,46 +2,23 @@
 layout: default
 title: ""
 ---
-<section class="home">
-  <header class="hero">
-    <div class="hero-kicker"><span>JH — PERSONAL ARCHIVE</span><span>SEOUL · 2026</span></div>
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <h1>하고 싶은 일을<br><em>해보고,</em><br>마음에 남은 것을 씁니다.</h1>
-        <div class="hero-bottom"><p>일과 배움, 지나온 시간과 문장을 모읍니다.<br>작은 시도들이 한 사람의 아카이브가 됩니다.</p><a class="round-link" href="#archive" aria-label="아카이브 둘러보기">↓</a></div>
-      </div>
-      <figure class="hero-mark"><img src="{{ '/assets/images/jh-avatar.png' | relative_url }}" alt="JH 노랑 글자가 있는 짙은 남색 로고"><figcaption>JH / PERSONAL MARK</figcaption></figure>
-    </div>
-  </header>
+<section class="archive-home">
+  <div class="crumb"><span>PERSONAL ARCHIVE</span><i>/</i><span>INDEXED NOTES</span></div>
+  <div class="title-row"><h1>기록의 조각 <span>01—04</span></h1><span class="title-date">JH · SEOUL · 2026</span></div>
+  <p class="archive-lead">하고 싶은 일을 해보고,<br>마음에 남은 것을 씁니다.</p>
 
-  <section class="showcase" id="archive" aria-labelledby="showcase-title">
-    <div class="section-top"><div><span class="eyebrow">SELECTED ARCHIVE / 01—04</span><h2 id="showcase-title">요즘 마음이 가는 것들<span>↘</span></h2></div><p>스크롤해서 기록을 둘러보세요</p></div>
-    <div class="showcase-track">
-      <a class="case-card case-try" href="{{ '/want/' | relative_url }}">
-        <div class="case-art"><span class="art-index">01 / TRY</span><div class="browser-frame"><div class="browser-dots"><i></i><i></i><i></i><span>FIELD NOTES</span></div><strong>먼저 해보고<br>나중에 알게 되는 것</strong><small>IDEAS · PROJECTS · LEARNING</small></div><span class="art-mark">↗</span></div>
-        <div class="case-caption"><div><span>하고 싶은 것</span><p>생각에 두지 않고, 직접 해보는 일</p></div><b>01</b></div>
-      </a>
-      <a class="case-card case-look" href="{{ '/retrospective/' | relative_url }}">
-        <div class="case-art"><span class="art-index">02 / LOOK BACK</span><div class="look-type">돌아<br>보고<br><em>다시.</em></div><span class="look-stamp">NOTES<br>ON TIME</span><span class="art-mark">↗</span></div>
-        <div class="case-caption"><div><span>회고</span><p>지나온 시간을 다시 읽는 기록</p></div><b>02</b></div>
-      </a>
-      <a class="case-card case-poem" href="{{ '/poem/' | relative_url }}">
-        <div class="case-art"><span class="art-index">03 / POETRY</span><div class="poem-sheet"><span>오늘의 문장</span><strong>말하지 못한<br>마음도<br>어딘가에 남아</strong><i>— JH, 작은 메모</i></div><span class="art-mark">↗</span></div>
-        <div class="case-caption"><div><span>시</span><p>짧게 붙들어 둔 마음</p></div><b>03</b></div>
-      </a>
-      <a class="case-card case-writing" href="{{ '/writing/' | relative_url }}">
-        <div class="case-art"><span class="art-index">04 / ESSAYS</span><div class="writing-type"><small>THOUGHTS, IN PROGRESS</small><strong>생각을<br>조금 더<br>길게.</strong><span>기록하고 다듬고 이어 쓰기</span></div><span class="art-mark">↗</span></div>
-        <div class="case-caption"><div><span>글</span><p>생각을 조금 더 길게 쓰기</p></div><b>04</b></div>
-      </a>
-    </div>
-    <div class="gallery-hint"><span>DRAG / SCROLL</span><span class="gallery-line"></span><span>04 COLLECTIONS</span></div>
-  </section>
+  <nav class="archive-stack" aria-label="기록 분류">
+    <a class="archive-layer layer-want" href="{{ '/want/' | relative_url }}"><span class="layer-tab">하고 싶은 것</span><span class="layer-no">01</span><span class="layer-note">IDEAS / PROJECTS / LEARNING</span><span class="layer-arrow">↗</span></a>
+    <a class="archive-layer layer-retro" href="{{ '/retrospective/' | relative_url }}"><span class="layer-tab">회고</span><span class="layer-no">02</span><span class="layer-note">LOOKING BACK, MOVING ON</span><span class="layer-arrow">↗</span></a>
+    <a class="archive-layer layer-poem" href="{{ '/poem/' | relative_url }}"><span class="layer-tab">시</span><span class="layer-no">03</span><span class="layer-note">LINES THAT STAY</span><span class="layer-arrow">↗</span></a>
+    <a class="archive-layer layer-writing" href="{{ '/writing/' | relative_url }}"><span class="layer-tab">글</span><span class="layer-no">04</span><span class="layer-note">THOUGHTS IN PROGRESS</span><span class="layer-arrow">↗</span></a>
+  </nav>
 
-  <section class="recent" aria-labelledby="recent-heading">
-    <div class="section-top"><div><span class="eyebrow">LATEST NOTES / 05</span><h2 id="recent-heading">최근 기록<span>↘</span></h2></div><a class="all-link" href="{{ '/writing/' | relative_url }}">모든 글 <span>↗</span></a></div>
+  <section class="latest-panel" id="latest" aria-labelledby="latest-title">
+    <div class="panel-head"><span id="latest-title">최근 기록</span><span>NEWEST ENTRIES</span></div>
     {% assign recent = site.intentions | concat: site.retrospectives | concat: site.poems | concat: site.writings | sort: 'date' | reverse %}
-    {% if recent.size > 0 %}<div class="post-list">{% for item in recent limit: 5 %}<a class="post-row" href="{{ item.url | relative_url }}"><time>{{ item.date | date: "%Y.%m.%d" }}</time><span class="post-kind">{{ item.section }}</span><strong>{{ item.title }}</strong><span class="row-arrow">↗</span></a>{% endfor %}</div>
-    {% else %}<div class="empty-note"><span>첫 기록은 아직 비어 있습니다.</span><a href="https://app.pagescms.org/github/jhheo51-arch/jhheo51-arch.github.io">첫 글을 써보세요 ↗</a></div>{% endif %}
+    {% if recent.size > 0 %}<div class="latest-list">{% for item in recent limit: 5 %}<a class="latest-item" href="{{ item.url | relative_url }}"><time>{{ item.date | date: "%b %d, %Y" }}</time><span class="latest-category">{{ item.section }}</span><strong>{{ item.title }}</strong><span class="latest-arrow">↗</span></a>{% endfor %}</div>
+    {% else %}<div class="panel-empty"><span class="empty-mark">01—</span><div><strong>아직 첫 기록 전</strong><p>첫 번째 조각은 하고 싶은 일이나 오늘의 문장으로 시작해도 좋겠습니다.</p></div><a href="https://app.pagescms.org/github/jhheo51-arch/jhheo51-arch.github.io">기록 시작하기 ↗</a></div>{% endif %}
   </section>
-  <footer class="home-footer"><span>© {{ 'now' | date: '%Y' }} 허재혁</span><span>DO THINGS. KEEP NOTES.</span></footer>
+  <footer class="home-footer"><span>© {{ 'now' | date: '%Y' }} 허재혁</span><span>KEEP WHAT STAYS.</span></footer>
 </section>
