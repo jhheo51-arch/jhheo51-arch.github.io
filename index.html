@@ -4,56 +4,39 @@ title: ""
 ---
 <section class="home">
   <header class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow"><span>JH / 2026</span> 개인 아카이브</p>
-      <h1>하고 싶은 일을 해보고,<br><em>마음에 남은 것을 씁니다.</em></h1>
-      <p class="home-intro">해보고 싶은 일과 지나온 시간,<br>문득 붙들어 둔 시와 문장을 기록합니다.</p>
-      <div class="home-actions">
-        <a class="write-button" href="https://app.pagescms.org/github/jhheo51-arch/jhheo51-arch.github.io">글 쓰기 <span>↗</span></a>
-        <a class="text-link" href="{{ '/about/' | relative_url }}">소개 <span>↗</span></a>
-      </div>
-    </div>
-    <figure class="hero-art">
-      <img src="{{ '/assets/images/archive-cover.png' | relative_url }}" alt="열린 노트에서 노을로 이어지는 금빛 선">
-      <figcaption><span>JH / FIELD NOTES</span><span>마음에 남은 것의 기록</span></figcaption>
-    </figure>
+    <div class="hero-kicker"><span>JH — PERSONAL ARCHIVE</span><span>SEOUL · 2026</span></div>
+    <h1>하고 싶은 일을<br><em>해보고,</em> 마음에 남은 것을 씁니다.</h1>
+    <div class="hero-bottom"><p>일과 배움, 지나온 시간과 문장을 모읍니다.<br>작은 시도들이 한 사람의 아카이브가 됩니다.</p><a class="round-link" href="#archive" aria-label="아카이브 둘러보기">↓</a></div>
   </header>
 
-  <section class="feed-section" aria-labelledby="recent-heading">
-    <header class="feed-heading">
-      <div><p class="eyebrow">01 / RECENT NOTES</p><h2 id="recent-heading">최근 기록</h2></div>
-      <span class="feed-aside">관심과 시간을 차곡차곡</span>
-    </header>
-    {% assign recent = site.intentions | concat: site.retrospectives | concat: site.poems | concat: site.writings | sort: 'date' | reverse %}
-    {% if recent.size > 0 %}
-      <div class="post-feed">
-        {% for item in recent limit: 6 %}
-        <article class="post-card">
-          <div class="post-meta"><span class="post-category">{{ item.section }}</span><time>{{ item.date | date: "%Y.%m.%d" }}</time></div>
-          <h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
-          {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
-          {% if item.tags %}<div class="tags">{% for tag in item.tags %}<span>#{{ tag }}</span>{% endfor %}</div>{% endif %}
-          <a class="post-open" href="{{ item.url | relative_url }}" aria-label="{{ item.title }} 읽기">읽기 <span>↗</span></a>
-        </article>
-        {% endfor %}
-      </div>
-    {% else %}
-      <div class="empty-note">
-        <span class="empty-number">01</span>
-        <div><p class="eyebrow">FIRST NOTE</p><h3>첫 기록을 기다리는 중</h3><p>하고 싶은 일부터 마음에 남은 문장까지,<br>이곳에 하나씩 모아갈게요.</p></div>
-        <a class="write-button" href="https://app.pagescms.org/github/jhheo51-arch/jhheo51-arch.github.io">첫 글 쓰기 <span>↗</span></a>
-      </div>
-    {% endif %}
+  <section class="showcase" id="archive" aria-labelledby="showcase-title">
+    <div class="section-top"><div><span class="eyebrow">SELECTED ARCHIVE / 01—04</span><h2 id="showcase-title">요즘 마음이 가는 것들<span>↘</span></h2></div><p>스크롤해서 기록을 둘러보세요</p></div>
+    <div class="showcase-track">
+      <a class="case-card case-try" href="{{ '/want/' | relative_url }}">
+        <div class="case-art"><span class="art-index">01 / TRY</span><div class="browser-frame"><div class="browser-dots"><i></i><i></i><i></i><span>FIELD NOTES</span></div><strong>먼저 해보고<br>나중에 알게 되는 것</strong><small>IDEAS · PROJECTS · LEARNING</small></div><span class="art-mark">↗</span></div>
+        <div class="case-caption"><div><span>하고 싶은 것</span><p>생각에 두지 않고, 직접 해보는 일</p></div><b>01</b></div>
+      </a>
+      <a class="case-card case-look" href="{{ '/retrospective/' | relative_url }}">
+        <div class="case-art"><span class="art-index">02 / LOOK BACK</span><div class="look-type">돌아<br>보고<br><em>다시.</em></div><span class="look-stamp">NOTES<br>ON TIME</span><span class="art-mark">↗</span></div>
+        <div class="case-caption"><div><span>회고</span><p>지나온 시간을 다시 읽는 기록</p></div><b>02</b></div>
+      </a>
+      <a class="case-card case-poem" href="{{ '/poem/' | relative_url }}">
+        <div class="case-art"><span class="art-index">03 / POETRY</span><div class="poem-sheet"><span>오늘의 문장</span><strong>말하지 못한<br>마음도<br>어딘가에 남아</strong><i>— JH, 작은 메모</i></div><span class="art-mark">↗</span></div>
+        <div class="case-caption"><div><span>시</span><p>짧게 붙들어 둔 마음</p></div><b>03</b></div>
+      </a>
+      <a class="case-card case-writing" href="{{ '/writing/' | relative_url }}">
+        <div class="case-art"><span class="art-index">04 / ESSAYS</span><div class="writing-type"><small>THOUGHTS, IN PROGRESS</small><strong>생각을<br>조금 더<br>길게.</strong><span>기록하고 다듬고 이어 쓰기</span></div><span class="art-mark">↗</span></div>
+        <div class="case-caption"><div><span>글</span><p>생각을 조금 더 길게 쓰기</p></div><b>04</b></div>
+      </a>
+    </div>
+    <div class="gallery-hint"><span>DRAG / SCROLL</span><span class="gallery-line"></span><span>04 COLLECTIONS</span></div>
   </section>
 
-  <section class="archive-section" aria-labelledby="archive-heading">
-    <header class="feed-heading"><div><p class="eyebrow">02 / THE ARCHIVE</p><h2 id="archive-heading">기록의 갈래</h2></div></header>
-    <div class="archive-grid">
-      <a class="archive-card archive-card-blue" href="{{ '/want/' | relative_url }}"><span>02 / THINGS TO TRY</span><strong>하고 싶은 것</strong><small>해보고 싶은 일과 시작한 프로젝트</small><b>↗</b></a>
-      <a class="archive-card archive-card-pink" href="{{ '/retrospective/' | relative_url }}"><span>03 / LOOK BACK</span><strong>회고</strong><small>지나온 시간을 다시 읽기</small><b>↗</b></a>
-      <a class="archive-card archive-card-paper" href="{{ '/poem/' | relative_url }}"><span>04 / POETRY</span><strong>시</strong><small>짧게 붙들어 둔 마음</small><b>↗</b></a>
-      <a class="archive-card archive-card-yellow" href="{{ '/writing/' | relative_url }}"><span>05 / ESSAYS</span><strong>글</strong><small>생각을 조금 더 길게 쓰기</small><b>↗</b></a>
-    </div>
+  <section class="recent" aria-labelledby="recent-heading">
+    <div class="section-top"><div><span class="eyebrow">LATEST NOTES / 05</span><h2 id="recent-heading">최근 기록<span>↘</span></h2></div><a class="all-link" href="{{ '/writing/' | relative_url }}">모든 글 <span>↗</span></a></div>
+    {% assign recent = site.intentions | concat: site.retrospectives | concat: site.poems | concat: site.writings | sort: 'date' | reverse %}
+    {% if recent.size > 0 %}<div class="post-list">{% for item in recent limit: 5 %}<a class="post-row" href="{{ item.url | relative_url }}"><time>{{ item.date | date: "%Y.%m.%d" }}</time><span class="post-kind">{{ item.section }}</span><strong>{{ item.title }}</strong><span class="row-arrow">↗</span></a>{% endfor %}</div>
+    {% else %}<div class="empty-note"><span>첫 기록은 아직 비어 있습니다.</span><a href="https://app.pagescms.org/github/jhheo51-arch/jhheo51-arch.github.io">첫 글을 써보세요 ↗</a></div>{% endif %}
   </section>
+  <footer class="home-footer"><span>© {{ 'now' | date: '%Y' }} 허재혁</span><span>DO THINGS. KEEP NOTES.</span></footer>
 </section>
-<footer class="home-footer"><span>© {{ 'now' | date: '%Y' }} 허재혁</span><span>기록은 계속 쌓이는 중</span></footer>
