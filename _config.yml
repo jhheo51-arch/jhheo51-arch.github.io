@@ -5,6 +5,8 @@ baseurl: ""
 lang: "ko-KR"
 timezone: "Asia/Seoul"
 markdown: kramdown
+plugins:
+  - jekyll-feed
 permalink: /:categories/:title/
 
 collections:

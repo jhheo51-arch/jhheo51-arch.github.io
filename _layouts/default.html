@@ -10,9 +10,9 @@
   <body>
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
     <header class="topbar">
-      <nav class="nav nav-left" aria-label="아카이브 메뉴"><a href="{{ '/' | relative_url }}">아카이브</a><a href="{{ '/' | relative_url }}#latest">최근 기록</a><a href="{{ '/want/' | relative_url }}">분류</a></nav>
+      <nav class="nav nav-left" aria-label="아카이브 메뉴"><a href="{{ '/' | relative_url }}">아카이브</a><a href="{{ '/' | relative_url }}#latest">최근 기록</a><a href="{{ '/search/' | relative_url }}">검색</a></nav>
       <a class="brand" href="{{ '/' | relative_url }}" aria-label="허재혁의 아카이브 홈"><img src="{{ '/assets/images/jh-avatar.png' | relative_url }}" alt="JH"></a>
-      <nav class="nav nav-right" aria-label="개인 메뉴"><a href="{{ '/about/' | relative_url }}">소개</a><a class="write-link" href="https://app.pagescms.org/github/jhheo51-arch/jhheo51-arch.github.io">글 쓰기 <span>↗</span></a></nav>
+      <nav class="nav nav-right" aria-label="개인 메뉴"><a href="{{ '/about/' | relative_url }}">소개</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a><a class="write-link" href="https://app.pagescms.org/github/jhheo51-arch/jhheo51-arch.github.io">글 쓰기 <span>↗</span></a></nav>
     </header>
     <main id="main" class="main">{{ content }}</main>
   </body>

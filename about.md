@@ -12,5 +12,6 @@ permalink: /about/
     <p>기록은 필요할 때 고치고, 더 이상 두고 싶지 않은 글은 직접 정리합니다. 이 아카이브도 그렇게 천천히 변해갑니다.</p>
   </div>
   <div class="about-sign"><span>기록하는 사람</span><strong>허재혁</strong></div>
+  <p class="about-social"><a href="https://github.com/jhheo51-arch">GitHub ↗</a><a href="{{ '/feed.xml' | relative_url }}">RSS 피드 ↗</a></p>
   <a class="manage-link article-manage" href="https://github.com/jhheo51-arch/jhheo51-arch.github.io/edit/main/about.md">소개 수정하기 <span>↗</span></a>
 </article>

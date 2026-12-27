@@ -16,7 +16,7 @@ layout: default
         <div class="post-meta"><span class="post-category">{{ page.title }}</span><time>{{ item.date | date: "%Y.%m.%d" }}</time></div>
         <h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
         {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
-        {% if item.tags %}<div class="tags">{% for tag in item.tags %}<span>#{{ tag }}</span>{% endfor %}</div>{% endif %}
+        {% if item.tags %}<div class="tags">{% for tag in item.tags %}<a href="{{ '/search/' | relative_url }}?tag={{ tag | url_encode }}">#{{ tag }}</a>{% endfor %}</div>{% endif %}
         <a class="post-open" href="{{ item.url | relative_url }}" aria-label="{{ item.title }} 읽기">읽기 <span>↗</span></a>
       </article>
       {% endfor %}
