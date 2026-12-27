@@ -23,4 +23,4 @@ tags: [CRM, 실험 설계, 프로젝트 기록]
 
 이 작업은 공개 자료를 사용한 개인 설계 프로젝트입니다. 실제 계정 추출, 캠페인 발송, 실제 고객 효과 검증은 포함하지 않았습니다. 실제 시스템에 적용할 경우에는 발송 전 동의와 연락 빈도 규칙을 별도로 검수해야 합니다.
 
-[CRM LOOP 프로젝트와 검증 범위 더 보기](https://jhheo51-arch.github.io/jhheo51-arch/)
+[CRM LOOP 프로젝트와 검증 범위 더 보기](https://github.com/jhheo51-arch/crm-loop)
