@@ -3,22 +3,22 @@ layout: default
 title: ""
 ---
 <section class="archive-home">
-  <div class="crumb"><span>PERSONAL ARCHIVE</span><i>/</i><span>INDEXED NOTES</span></div>
-  <div class="title-row"><h1>기록의 조각 <span>01—04</span></h1><span class="title-date">JH · SEOUL · 2026</span></div>
+  <div class="crumb"><span>허재혁의 아카이브</span><i>/</i><span>하고 싶은 일과 남은 마음</span></div>
+  <div class="title-row"><h1>해보고 남긴 것들 <span>01—04</span></h1><span class="title-date">네 가지 기록</span></div>
   <p class="archive-lead">하고 싶은 일을 해보고,<br>마음에 남은 것을 씁니다.</p>
 
   <nav class="archive-stack" aria-label="기록 분류">
-    <a class="archive-layer layer-want" href="{{ '/want/' | relative_url }}"><span class="layer-tab">하고 싶은 것</span><span class="layer-no">01</span><span class="layer-note">IDEAS / PROJECTS / LEARNING</span><span class="layer-arrow">↗</span></a>
-    <a class="archive-layer layer-retro" href="{{ '/retrospective/' | relative_url }}"><span class="layer-tab">회고</span><span class="layer-no">02</span><span class="layer-note">LOOKING BACK, MOVING ON</span><span class="layer-arrow">↗</span></a>
-    <a class="archive-layer layer-poem" href="{{ '/poem/' | relative_url }}"><span class="layer-tab">시</span><span class="layer-no">03</span><span class="layer-note">LINES THAT STAY</span><span class="layer-arrow">↗</span></a>
-    <a class="archive-layer layer-writing" href="{{ '/writing/' | relative_url }}"><span class="layer-tab">글</span><span class="layer-no">04</span><span class="layer-note">THOUGHTS IN PROGRESS</span><span class="layer-arrow">↗</span></a>
+    <a class="archive-layer layer-want" href="{{ '/want/' | relative_url }}"><span class="layer-tab">하고 싶은 것</span><span class="layer-no">01</span><span class="layer-note">관심을 시도와 프로젝트로</span><span class="layer-arrow">↗</span></a>
+    <a class="archive-layer layer-retro" href="{{ '/retrospective/' | relative_url }}"><span class="layer-tab">회고</span><span class="layer-no">02</span><span class="layer-note">지나온 시간을 돌아보기</span><span class="layer-arrow">↗</span></a>
+    <a class="archive-layer layer-poem" href="{{ '/poem/' | relative_url }}"><span class="layer-tab">시</span><span class="layer-no">03</span><span class="layer-note">짧게 붙들어 둔 마음</span><span class="layer-arrow">↗</span></a>
+    <a class="archive-layer layer-writing" href="{{ '/writing/' | relative_url }}"><span class="layer-tab">글</span><span class="layer-no">04</span><span class="layer-note">생각을 길게 펼쳐보기</span><span class="layer-arrow">↗</span></a>
   </nav>
 
   <section class="latest-panel" id="latest" aria-labelledby="latest-title">
-    <div class="panel-head"><span id="latest-title">최근 기록</span><span>NEWEST ENTRIES</span></div>
+    <div class="panel-head"><span id="latest-title">최근 기록</span><span>새로 쓴 글부터</span></div>
     {% assign recent = site.intentions | concat: site.retrospectives | concat: site.poems | concat: site.writings | sort: 'date' | reverse %}
     {% if recent.size > 0 %}<div class="latest-list">{% for item in recent limit: 5 %}<article class="latest-item"><div class="latest-meta"><time>{{ item.date | date: "%Y.%m.%d" }}</time><span class="latest-category">{{ item.section }}</span></div><div class="latest-copy"><a href="{{ item.url | relative_url }}"><strong>{{ item.title }}</strong></a>{% if item.summary %}<p>{{ item.summary }}</p>{% endif %}{% if item.tags %}<div class="latest-tags">{% for tag in item.tags %}<a href="{{ '/search/' | relative_url }}?tag={{ tag | url_encode }}">#{{ tag }}</a>{% endfor %}</div>{% endif %}</div><a class="latest-arrow" href="{{ item.url | relative_url }}" aria-label="{{ item.title }} 읽기">↗</a></article>{% endfor %}</div>
-    {% else %}<div class="panel-empty"><span class="empty-mark">01—</span><div><strong>아직 첫 기록 전</strong><p>첫 번째 조각은 하고 싶은 일이나 오늘의 문장으로 시작해도 좋겠습니다.</p></div><a href="https://app.pagescms.org/github/jhheo51-arch/jhheo51-arch.github.io">기록 시작하기 ↗</a></div>{% endif %}
+    {% else %}<div class="panel-empty"><span class="empty-mark">01—</span><div><strong>아직 첫 기록 전</strong><p>첫 기록은 해보고 싶은 일이나 오늘 마음에 남은 문장으로 시작해도 좋겠습니다.</p></div><a href="https://app.pagescms.org/github/jhheo51-arch/jhheo51-arch.github.io">기록 시작하기 ↗</a></div>{% endif %}
   </section>
-  <footer class="home-footer"><span>© {{ 'now' | date: '%Y' }} 허재혁</span><span>KEEP WHAT STAYS.</span></footer>
+  <footer class="home-footer"><span>© {{ 'now' | date: '%Y' }} 허재혁</span><span>직접 해보고, 마음에 남은 것을 씁니다.</span></footer>
 </section>
