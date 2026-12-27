@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article class="article-page">
+  <a class="back-link" href="{{ page.collection | prepend: '/' | append: '/' | relative_url }}">← {{ page.section }} 아카이브</a>
+  <header class="article-header">
+    <p class="eyebrow">{{ page.section }}{% if page.date %} <span>·</span> {{ page.date | date: "%Y.%m.%d" }}{% endif %}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}<p class="article-summary">{{ page.summary }}</p>{% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+  {% if page.tags %}<div class="tags">{% for tag in page.tags %}<span>#{{ tag }}</span>{% endfor %}</div>{% endif %}
+</article>

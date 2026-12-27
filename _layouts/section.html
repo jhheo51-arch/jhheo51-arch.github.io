@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<section class="section-page">
+  <header class="section-header">
+    <p class="eyebrow">ARCHIVE / {{ page.number }}</p>
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.description }}</p>
+  </header>
+  {% assign items = site[page.collection] | sort: 'date' | reverse %}
+  {% if items.size > 0 %}
+    <div class="entry-list">
+      {% for item in items %}
+      <a class="entry" href="{{ item.url | relative_url }}">
+        <time>{{ item.date | date: "%Y.%m.%d" }}</time>
+        <span class="entry-copy"><strong>{{ item.title }}</strong>{% if item.summary %}<small>{{ item.summary }}</small>{% endif %}</span>
+        <span class="entry-arrow" aria-hidden="true">↗</span>
+      </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><span class="empty-index">아직 첫 기록 전</span><p>이 칸은 비워 두었습니다.<br>첫 글을 쓰면 여기부터 차곡차곡 쌓입니다.</p></div>
+  {% endif %}
+</section>

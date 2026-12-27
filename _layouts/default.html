@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'ko-KR' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ page.description | default: site.description | escape }}">
+    <title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <div class="site-shell">
+      <aside class="rail" aria-label="사이트 메뉴">
+        <a class="brand" href="{{ '/' | relative_url }}">
+          <span class="brand-mark">ㅎ</span>
+          <span>허재혁<span class="brand-sub">PERSONAL ARCHIVE</span></span>
+        </a>
+        <p class="rail-note">생각을 남기고,<br>시간을 모읍니다.</p>
+        <nav class="nav">
+          <a href="{{ '/about/' | relative_url }}" {% if page.url == '/about/' %}aria-current="page"{% endif %}><span>01</span> 소개</a>
+          <a href="{{ '/salesforce/' | relative_url }}" {% if page.url contains '/salesforce' %}aria-current="page"{% endif %}><span>02</span> Salesforce</a>
+          <a href="{{ '/retrospective/' | relative_url }}" {% if page.url contains '/retrospective' %}aria-current="page"{% endif %}><span>03</span> 회고</a>
+          <a href="{{ '/poem/' | relative_url }}" {% if page.url contains '/poem' %}aria-current="page"{% endif %}><span>04</span> 시</a>
+          <a href="{{ '/writing/' | relative_url }}" {% if page.url contains '/writing' %}aria-current="page"{% endif %}><span>05</span> 글</a>
+        </nav>
+        <div class="rail-bottom"><span>기록은 천천히 쌓입니다.</span><span>SEOUL · KOREA</span></div>
+      </aside>
+      <main id="main" class="main">{{ content }}</main>
+    </div>
+  </body>
+</html>

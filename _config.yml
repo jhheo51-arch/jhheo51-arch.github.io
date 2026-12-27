@@ -1,0 +1,55 @@
+title: "허재혁의 아카이브"
+description: "일과 생각, 기록을 차곡차곡 모으는 개인 아카이브"
+url: "https://jhheo51-arch.github.io"
+baseurl: ""
+lang: "ko-KR"
+timezone: "Asia/Seoul"
+markdown: kramdown
+permalink: /:categories/:title/
+
+collections:
+  salesforce:
+    output: true
+    label: "Salesforce"
+    permalink: /salesforce/:name/
+  retrospectives:
+    output: true
+    label: "회고"
+    permalink: /retrospective/:name/
+  poems:
+    output: true
+    label: "시"
+    permalink: /poem/:name/
+  writings:
+    output: true
+    label: "글"
+    permalink: /writing/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "salesforce"
+    values:
+      layout: "article"
+      section: "Salesforce"
+  - scope:
+      path: ""
+      type: "retrospectives"
+    values:
+      layout: "article"
+      section: "회고"
+  - scope:
+      path: ""
+      type: "poems"
+    values:
+      layout: "article"
+      section: "시"
+  - scope:
+      path: ""
+      type: "writings"
+    values:
+      layout: "article"
+      section: "글"
+
+exclude:
+  - README.md
