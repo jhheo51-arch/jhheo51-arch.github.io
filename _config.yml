@@ -7,6 +7,12 @@ timezone: "Asia/Seoul"
 markdown: kramdown
 plugins:
   - jekyll-feed
+feed:
+  collections:
+    - intentions
+    - retrospectives
+    - poems
+    - writings
 permalink: /:categories/:title/
 
 collections:
