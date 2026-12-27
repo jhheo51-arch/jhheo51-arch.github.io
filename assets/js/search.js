@@ -19,6 +19,16 @@
   const render = (items) => {
     results.replaceChildren();
     const query = input.value.trim().toLocaleLowerCase();
+    if (items.length === 0) {
+      status.textContent = "아직 검색할 기록이 없습니다.";
+      const empty = make("div", "search-empty");
+      empty.append(make("p", "", "첫 글을 쓰면 제목, 소개, 본문과 태그에서 검색할 수 있어요."));
+      const writeLink = make("a", "", "첫 글 쓰기 ↗");
+      writeLink.href = "https://app.pagescms.org/github/jhheo51-arch/jhheo51-arch.github.io";
+      empty.append(writeLink);
+      results.append(empty);
+      return;
+    }
     const matching = items.filter((item) => {
       const tags = Array.isArray(item.tags) ? item.tags : [];
       const tagMatch = !selectedTag || tags.some((tag) => tag.toLocaleLowerCase() === selectedTag.toLocaleLowerCase());
