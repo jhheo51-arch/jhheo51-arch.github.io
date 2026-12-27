@@ -10,13 +10,15 @@ layout: default
   </header>
   {% assign items = site[page.collection] | sort: 'date' | reverse %}
   {% if items.size > 0 %}
-    <div class="entry-list">
+    <div class="post-feed">
       {% for item in items %}
-      <a class="entry" href="{{ item.url | relative_url }}">
-        <time>{{ item.date | date: "%Y.%m.%d" }}</time>
-        <span class="entry-copy"><strong>{{ item.title }}</strong>{% if item.summary %}<small>{{ item.summary }}</small>{% endif %}</span>
-        <span class="entry-arrow" aria-hidden="true">↗</span>
-      </a>
+      <article class="post-card">
+        <div class="post-meta"><span class="post-category">{{ page.title }}</span><time>{{ item.date | date: "%Y.%m.%d" }}</time></div>
+        <h3><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
+        {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+        {% if item.tags %}<div class="tags">{% for tag in item.tags %}<span>#{{ tag }}</span>{% endfor %}</div>{% endif %}
+        <a class="post-open" href="{{ item.url | relative_url }}" aria-label="{{ item.title }} 읽기">읽기 <span>↗</span></a>
+      </article>
       {% endfor %}
     </div>
   {% else %}
