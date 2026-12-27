@@ -7,7 +7,14 @@ layout: default
     <p class="eyebrow">{{ page.section }}{% if page.date %} <span>·</span> {{ page.date | date: "%Y.%m.%d" }}{% endif %}</p>
     <h1>{{ page.title }}</h1>
     {% if page.summary %}<p class="article-summary">{{ page.summary }}</p>{% endif %}
+    {% assign article_words = content | markdownify | strip_html | normalize_whitespace | split: ' ' | size %}
+    {% assign reading_minutes = article_words | plus: 219 | divided_by: 220 %}
+    <p class="reading-time" data-reading-time>읽는 시간 약 {{ reading_minutes }}분</p>
   </header>
+  <nav class="article-toc" data-article-toc aria-label="글 목차" hidden>
+    <p>이 글의 목차</p>
+    <ol></ol>
+  </nav>
   <div class="prose">{{ content }}</div>
   {% if page.tags %}<div class="tags">{% for tag in page.tags %}<a href="{{ '/search/' | relative_url }}?tag={{ tag | url_encode }}">#{{ tag }}</a>{% endfor %}</div>{% endif %}
   {% assign article_items = site[page.collection] | sort: 'date' | reverse %}
@@ -25,3 +32,4 @@ layout: default
   {% endif %}
   <a class="manage-link article-manage" href="https://app.pagescms.org/github/jhheo51-arch/jhheo51-arch.github.io">이 글 수정하기 <span>↗</span></a>
 </article>
+<script src="{{ '/assets/js/article-toc.js' | relative_url }}" defer></script>

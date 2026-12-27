@@ -13,3 +13,23 @@
 @media(max-width:700px){.social-icon[aria-label="GitHub"]{width:23px;height:23px}.social-icon[aria-label="GitHub"] svg{width:19px;height:19px}}
 .latest-item{grid-template-columns:105px 1fr 20px;align-items:start;padding:14px 0}.latest-meta{display:grid;gap:4px}.latest-copy strong{font-size:12px}.latest-copy p{margin:4px 0 0;color:#d5dcff;font-size:10px;line-height:1.65}.latest-tags,.tags,.search-result-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.latest-tags a,.tags a,.search-result-tags a{color:#c3ceff;font:8px var(--mono)}.latest-tags a:hover,.tags a:hover,.search-result-tags a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}.article-neighbors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:32px 0 0}.article-neighbors a{display:grid;gap:7px;padding:14px;background:#222;border:1px solid #333}.article-neighbors a span{color:#999;font:7px var(--mono)}.article-neighbors a strong{font:500 12px var(--serif)}.search-page{max-width:800px;margin:28px auto 65px}.search-page h1{margin:11px 0 0;font:400 clamp(40px,5vw,60px)/1.25 var(--serif);letter-spacing:-.07em}.search-intro{margin:8px 0 24px;color:#aaa;font-size:11px}.search-form{display:grid;grid-template-columns:95px 1fr auto;align-items:center;gap:10px;padding:9px;border:1px solid #484848;background:#202020}.search-form label{padding-left:7px;color:#aaa;font:8px var(--mono)}.search-form input{min-width:0;padding:10px 11px;border:0;outline:0;background:#171717;color:#fff;font:11px var(--sans)}.search-form input::placeholder{color:#777}.search-form button{height:35px;padding:0 14px;border:0;background:var(--yellow);color:#1b1b1b;font:700 9px var(--sans);cursor:pointer}.search-status{margin:16px 0 7px;color:#aaa;font:8px var(--mono)}.search-result{padding:17px 4px;border-bottom:1px solid var(--line)}.search-result-meta{display:flex;gap:12px;color:#aaa;font:8px var(--mono)}.search-result-meta span{color:#f2dd35}.search-result-title{display:inline-block;margin-top:5px;font:500 18px var(--serif)}.search-result-summary{margin:5px 0 0;color:#aaa;font-size:10px}.search-result-tags{margin-top:7px}.search-empty{padding:22px;background:#222;color:#aaa;font:11px var(--serif)}.about-social{display:flex;gap:18px;margin-top:16px}.about-social a{color:#ddd;font:9px var(--mono)}.about-social a:hover{color:#f2dd35}
 @media(max-width:700px){.latest-item{grid-template-columns:68px 1fr 14px;gap:7px}.latest-copy strong{font-size:11px}.latest-copy p{font-size:9px}.search-form{grid-template-columns:1fr auto}.search-form label{grid-column:1/-1}.search-form input{grid-column:1}.search-form button{grid-column:2}.article-neighbors{grid-template-columns:1fr}.article-neighbors a:empty{display:none}}
+.reading-time{margin:15px 0 0;color:#aaa;font:9px var(--mono);letter-spacing:.03em}
+.article-toc{margin:0 0 35px;padding:17px 20px;border:1px solid #363636;background:#1d1d1d}
+.article-toc[hidden]{display:none}
+.article-toc>p{margin:0 0 9px;color:#f2dd35;font:9px var(--mono);letter-spacing:.04em}
+.article-toc ol{display:grid;gap:5px;margin:0;padding-left:18px;color:#aaa;font-size:10px}
+.article-toc li::marker{color:#777}
+.article-toc .article-toc-level-3{margin-left:16px;list-style-type:circle}
+.article-toc a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.prose h2,.prose h3{scroll-margin-top:24px}
+.about-block{max-width:680px;margin-top:54px;padding-top:22px;border-top:1px solid var(--line)}
+.about-block .eyebrow{margin:0 0 11px;color:#aaa}
+.about-block h2{margin:0 0 12px;font:500 22px/1.55 var(--serif);letter-spacing:-.05em}
+.about-block>p:last-child{max-width:620px;color:#c5c1bc;font:13px/1.95 var(--serif)}
+.about-projects{display:grid;gap:0;margin:17px 0 0;padding:0;list-style:none}
+.about-projects li{display:grid;grid-template-columns:minmax(140px, .72fr) 1.5fr;gap:18px;padding:13px 0;border-bottom:1px solid var(--line)}
+.about-projects a{color:#f2dd35;font:10px var(--mono)}
+.about-projects span{color:#aaa;font-size:10px;line-height:1.75}
+.about-more{display:inline-block;margin-top:18px;color:#ddd;font:9px var(--mono)}
+.about-more:hover{color:#f2dd35}
+@media(max-width:700px){.article-toc{margin-bottom:28px;padding:14px}.about-block{margin-top:40px;padding-top:18px}.about-block h2{font-size:19px}.about-projects li{grid-template-columns:1fr;gap:5px}}
