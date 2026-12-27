@@ -21,10 +21,11 @@ layout: default
   {% assign current_index = nil %}
   {% for item in article_items %}{% if item.url == page.url %}{% assign current_index = forloop.index0 %}{% endif %}{% endfor %}
   {% if current_index != nil %}
-    {% assign newer_index = current_index | minus: 1 %}
-    {% assign older_index = current_index | plus: 1 %}
-    {% assign newer_item = article_items[newer_index] %}
-    {% assign older_item = article_items[older_index] %}
+    {% assign last_index = article_items.size | minus: 1 %}
+    {% assign newer_item = nil %}
+    {% assign older_item = nil %}
+    {% if current_index > 0 %}{% assign newer_index = current_index | minus: 1 %}{% assign newer_item = article_items[newer_index] %}{% endif %}
+    {% if current_index < last_index %}{% assign older_index = current_index | plus: 1 %}{% assign older_item = article_items[older_index] %}{% endif %}
     {% if newer_item or older_item %}<nav class="article-neighbors" aria-label="이전 다음 글">
       {% if older_item %}<a href="{{ older_item.url | relative_url }}"><span>OLDER / 이전 글</span><strong>{{ older_item.title }}</strong></a>{% endif %}
       {% if newer_item %}<a href="{{ newer_item.url | relative_url }}"><span>NEWER / 다음 글</span><strong>{{ newer_item.title }}</strong></a>{% endif %}
