@@ -4,12 +4,13 @@ title: ""
 ---
 <section class="home">
   <p class="eyebrow">A PLACE FOR THINGS I KEEP</p>
-  <h1>나를 이루는<br><em>기록의 조각들.</em></h1>
-  <p class="home-intro">일하며 배운 것, 지나온 시간을 돌아보는 글,<br>문득 적어 둔 문장들을 모읍니다.</p>
-  <a class="text-link" href="{{ '/about/' | relative_url }}">이 아카이브에 대하여 <span>↗</span></a>
+  <h1>하고 싶은 것부터,<br><em>기억하고 싶은 것까지.</em></h1>
+  <p class="home-intro">해보고 싶은 일, 지나온 시간을 돌아보는 회고,<br>문득 적어 둔 시와 글을 모읍니다.</p>
+  <div class="home-actions"><a class="text-link" href="{{ '/about/' | relative_url }}">이 아카이브에 대하여 <span>↗</span></a><a class="write-button" href="https://app.pagescms.org/github/jhheo51-arch/jhheo51-arch.github.io">글 쓰기 <span>↗</span></a></div>
+  <div class="hero-note"><img src="{{ '/assets/images/jh-avatar.png' | relative_url }}" alt="JH 허재혁 로고"><div><span>MY NOTEBOOK</span><p>관심을 따라가고, 나다운 기록을 남깁니다.</p></div><span class="hero-star">✳</span></div>
 
   <div class="home-rule"><span>최근 기록</span><span>새로운 기록이 놓이는 자리</span></div>
-  {% assign recent = site.salesforce | concat: site.retrospectives | concat: site.poems | concat: site.writings | sort: 'date' | reverse %}
+  {% assign recent = site.intentions | concat: site.retrospectives | concat: site.poems | concat: site.writings | sort: 'date' | reverse %}
   {% if recent.size > 0 %}
     <div class="entry-list">
       {% for item in recent limit: 6 %}
@@ -25,7 +26,7 @@ title: ""
   {% endif %}
 
   <div class="section-cards">
-    <a href="{{ '/salesforce/' | relative_url }}"><span>02 / WORK NOTES</span><strong>Salesforce</strong><small>일하며 익힌 것과 해결의 기록</small><b>↗</b></a>
+    <a href="{{ '/want/' | relative_url }}"><span>02 / THINGS TO TRY</span><strong>하고 싶은 것</strong><small>해보고 싶은 일과 시작한 프로젝트</small><b>↗</b></a>
     <a href="{{ '/retrospective/' | relative_url }}"><span>03 / LOOK BACK</span><strong>회고</strong><small>지나온 시간을 다시 읽기</small><b>↗</b></a>
     <a href="{{ '/poem/' | relative_url }}"><span>04 / POETRY</span><strong>시</strong><small>짧게 붙들어 둔 마음</small><b>↗</b></a>
     <a href="{{ '/writing/' | relative_url }}"><span>05 / ESSAYS</span><strong>글</strong><small>생각을 조금 더 길게 쓰기</small><b>↗</b></a>

@@ -1,0 +1,53 @@
+media: assets/uploads
+
+content:
+  - name: intentions
+    type: collection
+    label: 하고 싶은 것
+    path: _intentions
+    filename: "{year}-{month}-{day}-{primary}.md"
+    create:
+      label: 글 쓰기
+    fields: &article-fields
+      - name: title
+        type: string
+        label: 제목
+        required: true
+      - name: date
+        type: date
+        label: 작성일
+        required: true
+      - name: summary
+        type: text
+        label: 한 줄 소개
+      - name: tags
+        type: string
+        label: 태그
+        list: true
+      - name: body
+        type: rich-text
+        label: 본문
+  - name: retrospectives
+    type: collection
+    label: 회고
+    path: _retrospectives
+    filename: "{year}-{month}-{day}-{primary}.md"
+    create:
+      label: 글 쓰기
+    fields: *article-fields
+  - name: poems
+    type: collection
+    label: 시
+    path: _poems
+    filename: "{year}-{month}-{day}-{primary}.md"
+    create:
+      label: 글 쓰기
+    fields: *article-fields
+  - name: writings
+    type: collection
+    label: 글
+    path: _writings
+    filename: "{year}-{month}-{day}-{primary}.md"
+    create:
+      label: 글 쓰기
+    fields: *article-fields

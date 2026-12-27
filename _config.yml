@@ -8,10 +8,10 @@ markdown: kramdown
 permalink: /:categories/:title/
 
 collections:
-  salesforce:
+  intentions:
     output: true
-    label: "Salesforce"
-    permalink: /salesforce/:name/
+    label: "하고 싶은 것"
+    permalink: /want/:name/
   retrospectives:
     output: true
     label: "회고"
@@ -28,10 +28,10 @@ collections:
 defaults:
   - scope:
       path: ""
-      type: "salesforce"
+      type: "intentions"
     values:
       layout: "article"
-      section: "Salesforce"
+      section: "하고 싶은 것"
   - scope:
       path: ""
       type: "retrospectives"

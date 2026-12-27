@@ -12,17 +12,18 @@
     <div class="site-shell">
       <aside class="rail" aria-label="사이트 메뉴">
         <a class="brand" href="{{ '/' | relative_url }}">
-          <span class="brand-mark">ㅎ</span>
+          <img class="brand-mark" src="{{ '/assets/images/jh-avatar.png' | relative_url }}" alt="">
           <span>허재혁<span class="brand-sub">PERSONAL ARCHIVE</span></span>
         </a>
-        <p class="rail-note">생각을 남기고,<br>시간을 모읍니다.</p>
+        <div class="profile-note"><p class="rail-note">하고 싶은 일을 해보고,<br>마음에 남은 것을 씁니다.</p><span>일과 생각을 모으는 개인 아카이브</span></div>
         <nav class="nav">
           <a href="{{ '/about/' | relative_url }}" {% if page.url == '/about/' %}aria-current="page"{% endif %}><span>01</span> 소개</a>
-          <a href="{{ '/salesforce/' | relative_url }}" {% if page.url contains '/salesforce' %}aria-current="page"{% endif %}><span>02</span> Salesforce</a>
+          <a href="{{ '/want/' | relative_url }}" {% if page.url contains '/want' %}aria-current="page"{% endif %}><span>02</span> 하고 싶은 것</a>
           <a href="{{ '/retrospective/' | relative_url }}" {% if page.url contains '/retrospective' %}aria-current="page"{% endif %}><span>03</span> 회고</a>
           <a href="{{ '/poem/' | relative_url }}" {% if page.url contains '/poem' %}aria-current="page"{% endif %}><span>04</span> 시</a>
           <a href="{{ '/writing/' | relative_url }}" {% if page.url contains '/writing' %}aria-current="page"{% endif %}><span>05</span> 글</a>
         </nav>
+        <a class="write-button rail-write" href="https://app.pagescms.org/github/jhheo51-arch/jhheo51-arch.github.io">글 쓰기 <span>↗</span></a>
         <div class="rail-bottom"><span>기록은 천천히 쌓입니다.</span><span>SEOUL · KOREA</span></div>
       </aside>
       <main id="main" class="main">{{ content }}</main>
