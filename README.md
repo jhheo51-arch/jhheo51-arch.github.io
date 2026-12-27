@@ -4,7 +4,7 @@ GitHub Pages와 Jekyll로 공개하는 개인 아카이브입니다. 소개와 �
 
 ## 글 추가하기
 
-`salesforce/`, `retrospectives/`, `poems/`, `writings/` 중 알맞은 폴더에 `제목.md` 파일을 만듭니다. 아래 형식으로 시작합니다.
+`_salesforce/`, `_retrospectives/`, `_poems/`, `_writings/` 중 알맞은 폴더에 `제목.md` 파일을 만듭니다. 폴더가 아직 없으면 먼저 만드세요. 아래 형식으로 시작합니다.
 
 ```markdown
 ---
@@ -22,10 +22,10 @@ GitHub 웹 화면에서 파일을 추가·편집·삭제해도 됩니다. 변경
 ## 섹션
 
 - `about.md`: 소개 페이지
-- `salesforce/`: Salesforce 업무 기록
-- `retrospectives/`: 회고
-- `poem/`: 시
-- `writing/`: 글
+- `_salesforce/`: Salesforce 업무 기록 (목록 화면은 `salesforce/index.md`)
+- `_retrospectives/`: 회고 (목록 화면은 `retrospective/index.md`)
+- `_poems/`: 시 (목록 화면은 `poem/index.md`)
+- `_writings/`: 글 (목록 화면은 `writing/index.md`)
 - `_layouts/`, `assets/css/`: 공통 화면과 디자인
 
 현재는 글을 쓰기 시작할 수 있도록 빈 아카이브 상태로 구성했습니다. 광고 코드는 넣지 않았습니다.
