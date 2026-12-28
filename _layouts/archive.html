@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{% assign records = site.intentions | concat: site.retrospectives | concat: site.poems | concat: site.writings | sort: 'date' | reverse %}
+<section class="archive-index">
+  <a class="back-link" href="{{ '/' | relative_url }}">← 홈으로</a>
+  <header class="archive-index-header">
+    <p class="eyebrow">PERSONAL ARCHIVE / INDEX</p>
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.description }}</p>
+    <span class="archive-index-count">현재 {{ records.size }}편</span>
+  </header>
+  {% if records.size > 0 %}
+    <div class="archive-index-list">
+      {% for item in records %}
+      <article class="archive-index-item">
+        <div class="archive-index-meta"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%Y.%m.%d" }}</time><span>{{ item.section }}</span></div>
+        <div class="archive-index-copy">
+          <h2><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h2>
+          {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+          {% if item.tags %}<div class="latest-tags">{% for tag in item.tags %}<a href="{{ '/search/' | relative_url }}?tag={{ tag | url_encode }}">#{{ tag }}</a>{% endfor %}</div>{% endif %}
+        </div>
+        <a class="archive-index-open" href="{{ item.url | relative_url }}" aria-label="{{ item.title }} 읽기">↗</a>
+      </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><p>아직 공개된 기록이 없습니다. 첫 글을 쓰면 여기에 날짜순으로 쌓입니다.</p><a href="https://app.pagescms.org/github/jhheo51-arch/jhheo51-arch.github.io">첫 기록 쓰기 ↗</a></div>
+  {% endif %}
+</section>
