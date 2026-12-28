@@ -9,6 +9,7 @@ const archiveLayout = fs.readFileSync(path.join(root, '_layouts', 'archive.html'
 test('archive index builds a separate linked shelf for each year with records', () => {
   assert.match(archiveLayout, /archive-year-shelves/);
   assert.match(archiveLayout, /assign archive_year = archive_year \| strip/);
+  assert.match(archiveLayout, /archive_year\.size == 4/);
   assert.match(archiveLayout, /archive_year/);
   assert.match(archiveLayout, /records_in_year/);
   assert.match(archiveLayout, /\/archive\//);

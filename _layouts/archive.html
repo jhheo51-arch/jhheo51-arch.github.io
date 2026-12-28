@@ -23,7 +23,7 @@ layout: default
       <div class="archive-shelf-grid">
         {% for archive_year in archive_years %}
           {% assign archive_year = archive_year | strip %}
-          {% if archive_year != blank %}
+          {% if archive_year.size == 4 %}
             {% assign records_in_year = 0 %}
             {% for item in records %}
               {% assign item_year = item.date | date: '%Y' %}
