@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{% assign records = site.intentions | concat: site.retrospectives | concat: site.poems | concat: site.writings | sort: 'date' | reverse %}
+{% assign records_in_year = 0 %}
+{% for item in records %}
+  {% assign item_year = item.date | date: '%Y' %}
+  {% if item_year == page.archive_year %}{% assign records_in_year = records_in_year | plus: 1 %}{% endif %}
+{% endfor %}
+<section class="year-archive-page">
+  <a class="back-link" href="{{ '/archive/' | relative_url }}">← 전체 기록</a>
+  <header class="year-archive-header">
+    <p class="eyebrow">PERSONAL ARCHIVE / YEAR FILE</p>
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.description }}</p>
+    <span class="archive-index-count">{{ records_in_year }}편</span>
+  </header>
+  {% if records_in_year > 0 %}
+    <div class="archive-index-list">
+      {% for item in records %}
+        {% assign item_year = item.date | date: '%Y' %}
+        {% if item_year == page.archive_year %}
+        <article class="archive-index-item">
+          <div class="archive-index-meta"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%Y.%m.%d" }}</time><span>{{ item.section }}</span></div>
+          <div class="archive-index-copy">
+            <h2><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h2>
+            {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+            {% if item.tags %}<div class="latest-tags">{% for tag in item.tags %}<a href="{{ '/search/' | relative_url }}?tag={{ tag | url_encode }}">#{{ tag }}</a>{% endfor %}</div>{% endif %}
+          </div>
+          <a class="archive-index-open" href="{{ item.url | relative_url }}" aria-label="{{ item.title }} 읽기">↗</a>
+        </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><p>이 파일첩에는 아직 기록이 없습니다.</p><a href="{{ '/archive/' | relative_url }}">전체 기록 보기 ↗</a></div>
+  {% endif %}
+</section>
