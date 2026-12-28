@@ -22,6 +22,7 @@ layout: default
       <h2 id="archive-year-title">연도별 파일첩</h2>
       <div class="archive-shelf-grid">
         {% for archive_year in archive_years %}
+          {% assign archive_year = archive_year | strip %}
           {% if archive_year != blank %}
             {% assign records_in_year = 0 %}
             {% for item in records %}
