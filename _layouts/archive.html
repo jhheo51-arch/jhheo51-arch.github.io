@@ -10,6 +10,35 @@ layout: default
     <p>{{ page.description }}</p>
     <span class="archive-index-count">현재 {{ records.size }}편</span>
   </header>
+  {% assign year_tokens = '|' %}
+  {% for item in records %}
+    {% assign item_year = item.date | date: '%Y' %}
+    {% capture year_token %}|{{ item_year }}|{% endcapture %}
+    {% unless year_tokens contains year_token %}{% assign year_tokens = year_tokens | append: item_year | append: '|' %}{% endunless %}
+  {% endfor %}
+  {% assign archive_years = year_tokens | split: '|' %}
+  {% if records.size > 0 %}
+    <section class="archive-year-shelves" aria-labelledby="archive-year-title">
+      <h2 id="archive-year-title">연도별 파일첩</h2>
+      <div class="archive-shelf-grid">
+        {% for archive_year in archive_years %}
+          {% if archive_year != blank %}
+            {% assign records_in_year = 0 %}
+            {% for item in records %}
+              {% assign item_year = item.date | date: '%Y' %}
+              {% if item_year == archive_year %}{% assign records_in_year = records_in_year | plus: 1 %}{% endif %}
+            {% endfor %}
+            <a class="archive-shelf" href="{{ '/archive/' | append: archive_year | append: '/' | relative_url }}">
+              <span class="archive-shelf-tab" aria-hidden="true"></span>
+              <span class="archive-shelf-year">{{ archive_year }}</span>
+              <span class="archive-shelf-count">{{ records_in_year }}편</span>
+              <span class="archive-shelf-arrow" aria-hidden="true">↗</span>
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
   {% if records.size > 0 %}
     <div class="archive-index-list">
       {% for item in records %}
